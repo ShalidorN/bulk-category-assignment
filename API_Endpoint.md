@@ -22,8 +22,8 @@
 ### Пример запроса
 
 ```
-curl --location 'https://primula/v1/product-category' \
---header 'Content-Type: application/json' \
+curl --location --request GET 'https://primula/v1/product-category' \
+--header 'Accept: application/json' \
 --header 'Authorization: Bearer abdfjksdjfh1n42kj31jk234jkwe'
 ```
 
@@ -45,17 +45,18 @@ curl --location 'https://primula/v1/product-category' \
   ]
 }
 ```
-
 ```
 403 
 {
-    "message": "Forbidden"
+    "errorCode": "FORBIDDEN",
+    "message": "Доступ запрещен"
 }
 ```
 ```
 500
 {
-    "message": "Internal Server Error "
+    "errorCode": "INTERNAL_SERVER_ERROR",
+    "message": "Внутренняя ошибка сервера"
 }
 ```
 
@@ -83,8 +84,8 @@ curl --location 'https://primula/v1/product-category' \
 ### Пример запроса
 
 ```
-curl --location 'https://pim/v1/product-category' \
---header 'Content-Type: application/json' \
+curl --location --request GET 'https://pim/v1/product-category' \
+--header 'Accept: application/json' \
 --header 'Authorization: Bearer abdfjksdjfh1n42kj31jk234jkwe'
 ```
 
@@ -106,17 +107,18 @@ curl --location 'https://pim/v1/product-category' \
   ]
 }
 ```
-
 ```
 403 
 {
-    "message": "Forbidden"
+    "errorCode": "FORBIDDEN",
+    "message": "Доступ запрещен"
 }
 ```
 ```
 500
 {
-    "message": "Internal Server Error "
+    "errorCode": "INTERNAL_SERVER_ERROR",
+    "message": "Внутренняя ошибка сервера"
 }
 ```
 
@@ -152,7 +154,7 @@ curl --location 'https://pim/v1/product-category' \
 ### Пример запроса
 
 ```
-curl --location 'https://primula/v1/product-category-assignments' \
+curl --location --request POST 'https://primula/v1/product-category-assignments' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer abdfjksdjfh1n42kj31jk234jkwe' \
 --data '{
@@ -169,24 +171,25 @@ curl --location 'https://primula/v1/product-category-assignments' \
     "message": "Successful"
 }
 ```
-
 ```
 400
 {
-    "message": "Bad request"
+    "errorCode": "BAD_REQUEST",
+    "message": "Не корректный запрос"
 }
 ```
-
 ```
 403 
 {
-    "message": "Forbidden"
+    "errorCode": "FORBIDDEN",
+    "message": "Доступ запрещен"
 }
 ```
 ```
 500
 {
-    "message": "Internal Server Error "
+    "errorCode": "INTERNAL_SERVER_ERROR",
+    "message": "Внутренняя ошибка сервера"
 }
 ```
 
@@ -222,7 +225,7 @@ curl --location 'https://primula/v1/product-category-assignments' \
 ### Пример запроса
 
 ```
-curl --location 'https://pim/v1/product-category-assignments' \
+curl --location --request POST 'https://pim/v1/product-category-assignments' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer abdfjksdjfh1n42kj31jk234jkwe' \
 --data '{
@@ -239,23 +242,24 @@ curl --location 'https://pim/v1/product-category-assignments' \
     "message": "Successful"
 }
 ```
-
 ```
 400
 {
-    "message": "Bad request"
+    "errorCode": "BAD_REQUEST",
+    "message": "Не корректный запрос"
 }
 ```
-
 ```
 403 
 {
-    "message": "Forbidden"
+    "errorCode": "FORBIDDEN",
+    "message": "Доступ запрещен"
 }
 ```
 ```
 500
 {
-    "message": "Internal Server Error "
+    "errorCode": "INTERNAL_SERVER_ERROR",
+    "message": "Внутренняя ошибка сервера"
 }
 ```
