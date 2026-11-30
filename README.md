@@ -2,19 +2,19 @@
 
 ## Описание проекта
 
-Проектирование API, UML, ТЗ, Логики системы для массового назначения категорий для новых товаров, планируемых к публикации в каталоге. 
+Проектирование логики системы, API, UML, ТЗ  для системы массового назначения категорий для новых товаров, планируемых к публикации в каталоге. 
 
 ## Системы
 
-- OfferBox (back)
-- Primula (web + back)
-- PIM (back)
+- Микросервис OfferBox подбора товаров для обработки (back)
+- Сервис управления контентом Primula (web + back)
+- Мастер-система PIM (back)
 
 ## Структура проекта
 
-- Task.png 
-- User_scenario.md 
-- UML_diagram.puml
-- API_Endpoint.md
-- Development_tasks.md
-- Development_front.png
+- Задание на проект- Task.png 
+- Пользовательские сценарии - User_scenario.md 
+- Sequency диаграма - UML_diagram.puml
+- API - API_Endpoint.md
+- ТЗ для разработчиков - Development_tasks.md
+- Макет интерфейса - Development_front.png
