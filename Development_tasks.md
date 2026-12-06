@@ -23,7 +23,7 @@
 
 **Зависимости:** 
 - API_Endpoint.md
-- development_front.png
+- Development_front.png
 - UML_diagram.puml
 - User_scenario.md
 

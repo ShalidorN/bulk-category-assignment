@@ -12,14 +12,14 @@ user -> front ++ : Выбирает необходимые \n чекбоксы
 user -> front : Нажимает кнопку \n "Установить категорию"
 front -> back ++ : Вызов \n GET /primula/v1/product-category \n для получения категорий
 
-alt Произошла ошибка 403, 500
+alt Произошла ошибка 401, 403, 500
 back --> front : Сообщение об ошибке
 front --> user : Отображение ошибки
 
 else Успешно 200 ОК
 back -> pim ++ : Вызов \n GET /pim/v1/product-category \n для получения категорий
 
-    alt Произошла ошибка 403, 500
+    alt Произошла ошибка 401, 403, 500
     pim --> back : Сообщение об ошибке
     back --> front : Сообщение об ошибке
     front --> user : Отображение ошибки
@@ -33,14 +33,14 @@ back -> pim ++ : Вызов \n GET /pim/v1/product-category \n для получ
     front -> back : Вызов \n POST /primula/v1/product-category-assignments \n для передачи категорий
     back -> back : Обработка категорий
 
-        alt Произошла ошибка 400, 403, 500
+        alt Произошла ошибка 400, 401, 404, 403, 500
         back --> front : Сообщение об ошибке
         front --> user : Отображение ошибки
 
         else Успешно 200 ОК
         back -> pim : Вызов \n POST /pim/v1/product-category-assignments \n для передачи категорий
 
-            alt Произошла ошибка 400, 403, 500
+            alt Произошла ошибка 400, 401, 404, 403, 500
             pim --> back : Сообщение об ошибке
             back --> front : Сообщение об ошибке
             front --> user : Отображение ошибки
