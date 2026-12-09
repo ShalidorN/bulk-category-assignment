@@ -1,0 +1,203 @@
+openapi: 3.0.3
+
+info:
+  title: PIM
+  description: API контракт для массового назначения категорий товарам
+  version: "1.0.0"
+
+servers:
+  - url: 'https://pim/v1'
+    description: Prod
+
+paths:
+  /product-category:
+    get:
+      summary: Получение списка категорий
+      operationId: GetCategory
+      tags:
+        - Category
+
+      responses:
+        '200':
+          description: 200 OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /product-category-assignments:
+    post:
+      summary: Назначение категорий товарам
+      operationId: CategoryAssignments
+      tags:
+        - Category
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryAssignmentsRequest'
+
+      responses:
+        '200':
+          description: 200 OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  message:
+                    type: string
+                    example: "Категории успешно назначены"
+                required:
+                  - message
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+
+    Category:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Категории успешно получены"
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              categoryId:
+                type: number
+                example: 123123123
+              categoryName:
+                type: string
+                example: "Электроника"
+      required:
+        - message
+        - categories
+
+    CategoryAssignmentsRequest:
+      type: object
+      properties:
+        productIds:
+          type: array
+          items:
+            type: number
+          example: [ 123, 234, 345 ]
+        categoryId:
+          type: number
+          example: 123123
+      required:
+        - productIds
+        - categoryId
+
+  responses:
+    Unauthorized:
+      description: UNAUTHORIZED
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ErrorCode:
+                type: number
+                example: 401
+              message:
+                type: string
+                example: "Не пройдена аутентификация"
+            required:
+              - ErrorCode
+              - message
+
+    Forbidden:
+      description: FORBIDDEN
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ErrorCode:
+                type: number
+                example: 403
+              message:
+                type: string
+                example: "Пользователю запрещен доступ"
+            required:
+              - ErrorCode
+              - message
+
+    InternalServerError:
+      description: INTERNAL_SERVER_ERROR
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ErrorCode:
+                type: number
+                example: 500
+              message:
+                type: string
+                example: "Внутренняя ошибка сервера"
+            required:
+              - ErrorCode
+              - message
+
+    BadRequest:
+      description: BAD_REQUEST
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ErrorCode:
+                type: number
+                example: 400
+              message:
+                type: string
+                example: "Не переданы обязательные атрибуты"
+            required:
+              - ErrorCode
+              - message
+
+    NotFound:
+      description: NOT_FOUND
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ErrorCode:
+                type: number
+                example: 404
+              message:
+                type: string
+                example: "Изменяемый товар не найден"
+            required:
+              - ErrorCode
+              - message
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []

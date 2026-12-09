@@ -15,6 +15,7 @@
 - Задание на проект- Task.png 
 - Пользовательские сценарии - User_scenario.md 
 - Sequency диаграма - UML_diagram.puml
-- API - API_Endpoint.md
+- API Primula - API_contract_Primula.yaml
+- API PIM - API_contract_PIM.yaml
 - ТЗ для разработчиков - Development_tasks.md
 - Макет интерфейса - Development_front.png

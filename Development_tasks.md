@@ -22,7 +22,7 @@
 - При ошибке пользователь видит уведомление об ошибке.
 
 **Зависимости:** 
-- API_Endpoint.md
+- API_contract_Primula.yaml
 - Development_front.png
 - UML_diagram.puml
 - User_scenario.md
@@ -46,6 +46,7 @@
 - При возникновении ошибки возвращается соответствующая ошибка.
 
 **Зависимости:** 
-- API_Endpoint.md
+- API_contract_Primula.yaml
+- API_contract_PIM.yaml
 - UML_diagram.puml
 - User_scenario.md
